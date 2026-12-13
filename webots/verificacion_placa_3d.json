@@ -1,0 +1,9 @@
+{
+  "muestras": 500,
+  "semilla": 20261202,
+  "error_abs_medio_N": 5.774328844430216e-07,
+  "error_abs_max_N": 2.777333564019102e-06,
+  "latencia_media_ms": 8.916941399860661,
+  "latencia_p95_ms": 9.507135006424505,
+  "latencia_max_ms": 11.501899993163534
+}

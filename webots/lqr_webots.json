@@ -1,0 +1,166 @@
+{
+  "validation_status": "validated",
+  "state_order": [
+    "x_error_m",
+    "velocity_mps",
+    "pitch_rad",
+    "pitch_rate_rad_s"
+  ],
+  "law": "u_N = clip(-K @ state, -u_limit_N, +u_limit_N)",
+  "theta_sign": "positive pitch means top leans toward +z",
+  "input_unit": "N (virtual longitudinal force; controller maps to equal wheel torques)",
+  "dt_s": 0.009999999999999787,
+  "u_limit_N": 10.0,
+  "K": [
+    -1.27402952712942,
+    -2.8961947510004338,
+    -25.803027651002296,
+    -4.312963981281323
+  ],
+  "A_d": [
+    [
+      1.0000005000462775,
+      0.009999351265681668,
+      -0.0008896922118130387,
+      -2.17972132807603e-07
+    ],
+    [
+      3.871158112744504e-05,
+      0.9999556005930705,
+      -0.08888146625056885,
+      -1.4732032433436715e-05
+    ],
+    [
+      -1.3326533882869304e-06,
+      2.396647276262022e-06,
+      1.0049067240205736,
+      0.010000782707200697
+    ],
+    [
+      -0.00013946715501696335,
+      0.00023816101098999418,
+      0.49066823712843227,
+      1.000078367419783
+    ]
+  ],
+  "B_d": [
+    0.00016694296046066757,
+    0.01669398483579588,
+    -0.0005379345340535268,
+    -0.05379345979700753
+  ],
+  "identified_affine_bias_per_step": [
+    1.821028208398459e-09,
+    1.2997603163827755e-07,
+    -5.816370070846354e-09,
+    -5.998586105231972e-07
+  ],
+  "Q_diagonal": [
+    1.0,
+    1.0,
+    40.0,
+    2.0
+  ],
+  "R": 0.5,
+  "closed_loop_poles": [
+    [
+      0.8700848806033439,
+      0.0
+    ],
+    [
+      0.9512574293990665,
+      0.0
+    ],
+    [
+      0.9931355047016861,
+      0.004656648552267227
+    ],
+    [
+      0.9931355047016861,
+      -0.004656648552267227
+    ]
+  ],
+  "spectral_radius": 0.9931464217701296,
+  "diagnostics": {
+    "samples_used": 1998,
+    "csv_rows": 1999,
+    "controllability_rank": 4,
+    "regressor_condition_number": 618.5129483941871,
+    "one_step_rmse_by_state": [
+      2.7681018361049945e-08,
+      2.9131240818414363e-06,
+      1.0842390852113905e-07,
+      1.0834334077590012e-05
+    ],
+    "one_step_r2_by_state": [
+      0.999999999939387,
+      0.999999997641368,
+      0.9999999997376471,
+      0.9999999966756302
+    ],
+    "max_abs_identified_bias_per_step": 5.998586105231972e-07
+  },
+  "validation_scope": "Webots, ruedas corregidas, seis escenarios ideales; no garantiza otros casos ni hardware físico",
+  "validation_scenarios": [
+    {
+      "scenario": "base",
+      "passed": true,
+      "time_s": 10.0,
+      "max_angle_deg": 1.8390972112180173,
+      "max_force_N": 3.49637877,
+      "final_angle_rad": 0.000798668936,
+      "final_speed_mps": 5.73160521e-05,
+      "csv": "validacion_r05_base.csv"
+    },
+    {
+      "scenario": "p5",
+      "passed": true,
+      "time_s": 6.0,
+      "max_angle_deg": 4.15494047424787,
+      "max_force_N": 1.45196406,
+      "final_angle_rad": -7.16618036e-05,
+      "final_speed_mps": 0.000145725706,
+      "csv": "validacion_r05_p5.csv"
+    },
+    {
+      "scenario": "m5",
+      "passed": true,
+      "time_s": 6.0,
+      "max_angle_deg": 7.168524211522612,
+      "max_force_N": 6.65986471,
+      "final_angle_rad": -0.00147605103,
+      "final_speed_mps": 0.00950821147,
+      "csv": "validacion_r05_m5.csv"
+    },
+    {
+      "scenario": "p10",
+      "passed": true,
+      "time_s": 6.0,
+      "max_angle_deg": 9.248987250717578,
+      "max_force_N": 1.25219191,
+      "final_angle_rad": 0.00130510218,
+      "final_speed_mps": -0.00804395387,
+      "csv": "validacion_r05_p10.csv"
+    },
+    {
+      "scenario": "m10",
+      "passed": true,
+      "time_s": 6.0,
+      "max_angle_deg": 11.926944601549389,
+      "max_force_N": 9.13277077,
+      "final_angle_rad": -0.00242442354,
+      "final_speed_mps": 0.0154978504,
+      "csv": "validacion_r05_m10.csv"
+    },
+    {
+      "scenario": "impulso",
+      "passed": true,
+      "time_s": 6.0,
+      "max_angle_deg": 5.67487516105195,
+      "max_force_N": 3.49637877,
+      "final_angle_rad": -0.00303746627,
+      "final_speed_mps": -0.0295727391,
+      "csv": "validacion_r05_impulso.csv"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+t_sim,query_seq,now_us,task,name,start_us,dur_us
+1.0,1,4000,1,tinyml_infer,4294966296,100
+1.0,1,4000,0,uart_rx,4294966796,20
+1.0,1,4000,1,tinyml_infer,0,100
+1.0,1,4000,2,safety_watch,500,50
+1.0,1,4000,1,tinyml_infer,2000,100

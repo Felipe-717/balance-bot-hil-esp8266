@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "scope": "Cinco escenarios Webots ideales con pulsos, 8 s; inferencia en PC",
+  "scenarios": [
+    {
+      "scenario": "base",
+      "passed": true,
+      "time_s": 8.0,
+      "max_angle_deg": 5.677391740657191,
+      "max_force_N": 3.49779942,
+      "final_angle_rad": 0.00176009204,
+      "final_speed_mps": -0.0208802202,
+      "csv": "validacion_red_8s_base.csv"
+    },
+    {
+      "scenario": "p5",
+      "passed": true,
+      "time_s": 8.0,
+      "max_angle_deg": 5.752501018663165,
+      "max_force_N": 3.18238165,
+      "final_angle_rad": 0.00187283678,
+      "final_speed_mps": -0.0209533984,
+      "csv": "validacion_red_8s_p5.csv"
+    },
+    {
+      "scenario": "m5",
+      "passed": true,
+      "time_s": 8.0,
+      "max_angle_deg": 7.167782116586358,
+      "max_force_N": 6.66305809,
+      "final_angle_rad": 0.00157998294,
+      "final_speed_mps": -0.0207631846,
+      "csv": "validacion_red_8s_m5.csv"
+    },
+    {
+      "scenario": "p10",
+      "passed": true,
+      "time_s": 8.0,
+      "max_angle_deg": 9.248987250717578,
+      "max_force_N": 3.28014825,
+      "final_angle_rad": 0.00202084741,
+      "final_speed_mps": -0.0210489868,
+      "csv": "validacion_red_8s_p10.csv"
+    },
+    {
+      "scenario": "m10",
+      "passed": true,
+      "time_s": 8.0,
+      "max_angle_deg": 11.92609719697039,
+      "max_force_N": 9.13732615,
+      "final_angle_rad": 0.00143025294,
+      "final_speed_mps": -0.0206653678,
+      "csv": "validacion_red_8s_m10.csv"
+    }
+  ]
+}

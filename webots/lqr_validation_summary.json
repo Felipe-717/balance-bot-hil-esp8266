@@ -1,0 +1,173 @@
+{
+  "validation_status": "candidate tested in corrected Webots world; not promoted to lqr_webots.json",
+  "gain_source": "lqr_webots_candidate_corrected.json",
+  "world": "balance_bot_test.wbt geometry copied to isolated scenario world",
+  "state_order": [
+    "x_m",
+    "v_mps",
+    "theta_rad",
+    "omega_rad_s"
+  ],
+  "motor_radius_m": 0.1,
+  "motor_max_torque_Nm": 0.5,
+  "scenarios": {
+    "baseline": {
+      "csv": "webots/lqr_corrected_baseline.csv",
+      "rows": 999,
+      "duration_s": 10.0,
+      "initial_theta_rad": 0.00413640729,
+      "max_abs_theta_rad": 0.0188783903,
+      "max_abs_theta_deg": 1.081652088190712,
+      "max_abs_u_N": 5.25488375,
+      "saturation_fraction": 0.0,
+      "final_state": {
+        "x": -0.0115589539,
+        "v": 7.53127888e-05,
+        "theta": 0.00100037133,
+        "omega": -6.51795587e-06,
+        "u": 0.00660733693
+      },
+      "last_1s_rms_theta_rad": 0.0010036391404627549,
+      "last_1s_rms_omega_rad_s": 6.539247566354027e-06,
+      "last_1s_rms_v_mps": 7.555880528235057e-05,
+      "full_duration": true,
+      "no_fall_cutoff": true,
+      "recovered": true,
+      "pass": true
+    },
+    "init_plus5": {
+      "csv": "webots/lqr_corrected_init_plus5.csv",
+      "rows": 599,
+      "duration_s": 6.0,
+      "initial_theta_rad": 0.0725173915,
+      "max_abs_theta_rad": 0.0725173915,
+      "max_abs_theta_deg": 4.15494047424787,
+      "max_abs_u_N": 2.27455241,
+      "saturation_fraction": 0.0,
+      "final_state": {
+        "x": 0.00320020908,
+        "v": 6.98956473e-05,
+        "theta": -0.000198370917,
+        "omega": -0.000233989966,
+        "u": -1.20075933e-05
+      },
+      "last_1s_rms_theta_rad": 0.0003507271610690006,
+      "last_1s_rms_omega_rad_s": 0.0014423093294593289,
+      "last_1s_rms_v_mps": 0.001319906865432012,
+      "full_duration": true,
+      "no_fall_cutoff": true,
+      "recovered": true,
+      "pass": true
+    },
+    "init_minus5": {
+      "csv": "webots/lqr_corrected_init_minus5.csv",
+      "rows": 599,
+      "duration_s": 6.0,
+      "initial_theta_rad": -0.104542043,
+      "max_abs_theta_rad": 0.115130023,
+      "max_abs_theta_deg": 6.596464413144097,
+      "max_abs_u_N": 9.86132345,
+      "saturation_fraction": 0.0,
+      "final_state": {
+        "x": -0.0015131113,
+        "v": 0.00367543956,
+        "theta": -0.000742967483,
+        "omega": 0.000663045972,
+        "u": -0.00668744707
+      },
+      "last_1s_rms_theta_rad": 0.0011703715105573563,
+      "last_1s_rms_omega_rad_s": 0.0008739141560600307,
+      "last_1s_rms_v_mps": 0.007094728561041721,
+      "full_duration": true,
+      "no_fall_cutoff": true,
+      "recovered": true,
+      "pass": true
+    },
+    "init_plus10": {
+      "csv": "webots/lqr_corrected_init_plus10.csv",
+      "rows": 599,
+      "duration_s": 6.0,
+      "initial_theta_rad": 0.16142528,
+      "max_abs_theta_rad": 0.16142528,
+      "max_abs_theta_deg": 9.248987250717578,
+      "max_abs_u_N": 1.6703874,
+      "saturation_fraction": 0.0,
+      "final_state": {
+        "x": 0.00148343254,
+        "v": -0.00401727533,
+        "theta": 0.000837873807,
+        "omega": -0.000765059043,
+        "u": 0.00753652913
+      },
+      "last_1s_rms_theta_rad": 0.0013365740431495264,
+      "last_1s_rms_omega_rad_s": 0.0010244273553915231,
+      "last_1s_rms_v_mps": 0.007906388971379038,
+      "full_duration": true,
+      "no_fall_cutoff": true,
+      "recovered": true,
+      "pass": true
+    },
+    "init_minus10": {
+      "csv": "webots/lqr_corrected_init_minus10.csv",
+      "rows": 599,
+      "duration_s": 6.0,
+      "initial_theta_rad": -0.192575695,
+      "max_abs_theta_rad": 0.203916244,
+      "max_abs_theta_deg": 11.683540155359896,
+      "max_abs_u_N": 10.0,
+      "saturation_fraction": 0.00333889816360601,
+      "final_state": {
+        "x": -0.00265814993,
+        "v": 0.006551921,
+        "theta": -0.00133036093,
+        "omega": 0.00119123388,
+        "u": -0.0119733858
+      },
+      "last_1s_rms_theta_rad": 0.002099509239462689,
+      "last_1s_rms_omega_rad_s": 0.0015737708901854542,
+      "last_1s_rms_v_mps": 0.012682080151461265,
+      "full_duration": true,
+      "no_fall_cutoff": true,
+      "recovered": true,
+      "pass": false
+    },
+    "impulse": {
+      "csv": "webots/lqr_corrected_impulse.csv",
+      "rows": 599,
+      "duration_s": 6.0,
+      "initial_theta_rad": 0.00413640729,
+      "max_abs_theta_rad": 0.058191704,
+      "max_abs_theta_deg": 3.3341390418745505,
+      "max_abs_u_N": 5.25488375,
+      "saturation_fraction": 0.0,
+      "final_state": {
+        "x": 0.0394337644,
+        "v": -0.0215603266,
+        "theta": -0.000268861628,
+        "omega": 0.00334311834,
+        "u": -0.00149497889
+      },
+      "last_1s_rms_theta_rad": 0.0036451537711173084,
+      "last_1s_rms_omega_rad_s": 0.007382864233331433,
+      "last_1s_rms_v_mps": 0.017263941414494034,
+      "full_duration": true,
+      "no_fall_cutoff": true,
+      "recovered": true,
+      "pass": true,
+      "pulses": {
+        "positive": {
+          "delta_z_m": 0.00886614492,
+          "delta_left_encoder_rad": 0.14577506159999998,
+          "delta_right_encoder_rad": 0.1457750616
+        },
+        "negative": {
+          "delta_z_m": -0.0002463097999999969,
+          "delta_left_encoder_rad": -0.05558746800000003,
+          "delta_right_encoder_rad": -0.05558746700000006
+        }
+      },
+      "pulse_signs_pass": true
+    }
+  },
+  "pass_all_scenarios": false
+}

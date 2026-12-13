@@ -1,0 +1,47 @@
+# PlatformIO y entornos
+.pio/
+.pio-home/
+.conda/
+.conda-pkgs/
+.tools/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Editor y herramientas locales
+.vscode/
+.claude/
+.codex-dialogo/
+.codegraph/
+
+# Binarios de firmware y respaldos de la placa
+*.bin
+*.elf
+*.zip
+
+# Informe (LaTeX) y sus artefactos de compilación
+informe/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.pdf
+
+# Datos de corridas: CSV (salvo los ejemplos pequeños de abajo), capturas y reportes generados
+*.csv
+!temporizacion_placa.csv
+!evaluacion_red.csv
+!resultados_simulacion.csv
+!tests_data/*.csv
+!webots/demo_rtos_esp8266*.csv
+!webots/demo_largo_esp8266*.csv
+!webots/demo_hil_3d_v3.csv
+webots/capturas_*/
+reporte_rtos*.html
+webots/worlds/.*.wbproj
+
+# Secretos
+.env
+*.pem

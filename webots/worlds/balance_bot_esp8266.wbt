@@ -1,0 +1,161 @@
+#VRML_SIM R2025a utf8
+
+WorldInfo {
+  basicTimeStep 10
+  coordinateSystem "NUE"
+  contactProperties [
+    ContactProperties {
+      material1 "rubber"
+      material2 "floor"
+      coulombFriction 1.2
+      bounce 0
+      softERP 0.8
+      softCFM 0.0001
+      bumpSound ""
+      rollSound ""
+      slideSound ""
+    }
+  ]
+}
+Viewpoint { orientation -0.39016222 0.69358451 0.60556913 2.75713790 position 1.55 1.05 1.75 }
+Background { skyColor [ 0.78 0.86 0.94 ] }
+DirectionalLight { direction -0.3 -1 -0.2 intensity 0.9 }
+
+Solid {
+  translation 0 -0.01 0
+  name "floor"
+  contactMaterial "floor"
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.82 0.85 0.87 roughness 0.9 metalness 0 }
+      geometry Box { size 12 0.02 12 }
+    }
+  ]
+  boundingObject Box { size 12 0.02 12 }
+}
+
+DEF BALANCE_BOT Robot {
+  # Axle is at y=0.10, so 0.10 m wheels rest on the floor.
+  translation 0 0.10 0
+  rotation 1 0 0 0.02
+  name "BalanceBot3D"
+  controller "balance_controller"
+  controllerArgs [ "--mode" "esp8266" "--port" "COM5" "--timeout" "0.20" ]
+  supervisor TRUE
+  selfCollision FALSE
+  children [
+    # Orange open-front shelf chassis, battery at top, electronics near axle.
+    Transform { translation 0 0.29 -0.0675
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.30 0.045 roughness 0.58 }
+        geometry Box { size 0.235 0.50 0.025 } } ] }
+    Transform { translation 0.1175 0.29 0
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.30 0.045 roughness 0.58 }
+        geometry Box { size 0.025 0.50 0.16 } } ] }
+    Transform { translation -0.1175 0.29 0
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.30 0.045 roughness 0.58 }
+        geometry Box { size 0.025 0.50 0.16 } } ] }
+    Transform { translation 0 0.12 0
+      children [ Shape { appearance PBRAppearance { baseColor 0.98 0.38 0.06 roughness 0.62 }
+        geometry Box { size 0.26 0.025 0.16 } } ] }
+    Transform { translation 0 0.28 0
+      children [ Shape { appearance PBRAppearance { baseColor 0.98 0.38 0.06 roughness 0.62 }
+        geometry Box { size 0.26 0.025 0.16 } } ] }
+    Transform { translation 0 0.44 0
+      children [ Shape { appearance PBRAppearance { baseColor 0.98 0.38 0.06 roughness 0.62 }
+        geometry Box { size 0.26 0.025 0.16 } } ] }
+    Transform { translation 0 0.54 0
+      children [ Shape { appearance PBRAppearance { baseColor 0.20 0.22 0.24 roughness 0.7 }
+        geometry Box { size 0.14 0.07 0.12 } } ] }
+    Transform { translation 0 0.08 -0.015
+      children [ Shape { appearance PBRAppearance { baseColor 0.13 0.15 0.17 roughness 0.75 }
+        geometry Box { size 0.14 0.09 0.10 } } ] }
+
+    # Visual-only axle and motor shells, kept outside the chassis sides.
+    Transform { rotation 0 1 0 1.57079632679
+      children [ Shape {
+        appearance PBRAppearance { baseColor 0.24 0.26 0.28 roughness 0.55 metalness 0.35 }
+        geometry Cylinder { radius 0.012 height 0.36 }
+      } ] }
+    Transform { translation 0.15 0 0 rotation 0 1 0 1.57079632679
+      children [ Shape {
+        appearance PBRAppearance { baseColor 0.40 0.42 0.44 roughness 0.62 metalness 0.28 }
+        geometry Cylinder { radius 0.034 height 0.055 }
+      } ] }
+    Transform { translation -0.15 0 0 rotation 0 1 0 1.57079632679
+      children [ Shape {
+        appearance PBRAppearance { baseColor 0.40 0.42 0.44 roughness 0.62 metalness 0.28 }
+        geometry Cylinder { radius 0.034 height 0.055 }
+      } ] }
+
+    # Ideal readings for the first physics/control calibration pass.
+    InertialUnit { name "imu" }
+    Gyro { name "gyro" }
+    GPS { name "gps" }
+    HingeJoint {
+      jointParameters HingeJointParameters { anchor 0.19 0 0 axis 1 0 0 }
+      device [
+        RotationalMotor { name "left_motor" maxTorque 0.50 maxVelocity 60 sound "" }
+        PositionSensor { name "left_encoder" }
+      ]
+      endPoint Solid {
+        translation 0.19 0 0
+        name "left_wheel"
+        contactMaterial "rubber"
+        children [ Transform { rotation 0 1 0 1.57079632679
+          children [ Shape {
+            appearance PBRAppearance { baseColor 0.045 0.05 0.055 roughness 0.84 }
+            geometry Cylinder { radius 0.10 height 0.05 }
+          } ]
+        }
+        Transform { translation 0.028 0 0 rotation 0 1 0 1.57079632679
+          children [ Shape {
+            appearance PBRAppearance { baseColor 0.06 0.22 0.28 roughness 0.64 metalness 0.12 }
+            geometry Cylinder { radius 0.045 height 0.008 }
+          } ] }
+        ]
+        boundingObject Transform { rotation 0 1 0 1.57079632679
+          children [ Cylinder { radius 0.10 height 0.05 } ] }
+        physics Physics { density -1 mass 0.18 centerOfMass 0 0 0
+          inertiaMatrix [ 0.0009 0.00047 0.00047, 0 0 0 ] }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters { anchor -0.19 0 0 axis 1 0 0 }
+      device [
+        RotationalMotor { name "right_motor" maxTorque 0.50 maxVelocity 60 sound "" }
+        PositionSensor { name "right_encoder" }
+      ]
+      endPoint Solid {
+        translation -0.19 0 0
+        name "right_wheel"
+        contactMaterial "rubber"
+        children [ Transform { rotation 0 1 0 1.57079632679
+          children [ Shape {
+            appearance PBRAppearance { baseColor 0.045 0.05 0.055 roughness 0.84 }
+            geometry Cylinder { radius 0.10 height 0.05 }
+          } ]
+        }
+        Transform { translation -0.028 0 0 rotation 0 1 0 1.57079632679
+          children [ Shape {
+            appearance PBRAppearance { baseColor 0.06 0.22 0.28 roughness 0.64 metalness 0.12 }
+            geometry Cylinder { radius 0.045 height 0.008 }
+          } ] }
+        ]
+        boundingObject Transform { rotation 0 1 0 1.57079632679
+          children [ Cylinder { radius 0.10 height 0.05 } ] }
+        physics Physics { density -1 mass 0.18 centerOfMass 0 0 0
+          inertiaMatrix [ 0.0009 0.00047 0.00047, 0 0 0 ] }
+      }
+    }
+  ]
+  boundingObject Transform {
+    translation 0 0.29 0
+    children [ Box { size 0.26 0.55 0.16 } ]
+  }
+  physics Physics {
+    density -1
+    mass 0.90
+    centerOfMass 0 0.29 0
+    inertiaMatrix [ 0.0239 0.0102 0.0223, 0 0 0 ]
+  }
+}

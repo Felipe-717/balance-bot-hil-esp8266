@@ -1,0 +1,105 @@
+{
+  "model_scope": "Webots 3D imitation; independent of the 2D model and firmware",
+  "teacher_validation_status": "validated",
+  "model_validation_status": "tested in scoped Webots PC scenarios and one ESP8266 HIL maneuver; not validated for real hardware",
+  "state_order": [
+    "x_error_m",
+    "velocity_mps",
+    "pitch_rad",
+    "pitch_rate_rad_s"
+  ],
+  "state_units": [
+    "m",
+    "m/s",
+    "rad",
+    "rad/s"
+  ],
+  "theta_sign": "positive pitch means top leans toward +z",
+  "output_unit": "N, clipped to +/-10 N",
+  "architecture": "4-16-1; ReLU hidden, linear output normalized to +/-10 N",
+  "learned_parameter_count": 97,
+  "normalization_scale": [
+    1.0,
+    2.0,
+    0.2,
+    2.0
+  ],
+  "training": {
+    "method": "scikit-learn MLPRegressor; Adam; early stopping",
+    "samples": 10000,
+    "seed": 20261201,
+    "iterations": 193,
+    "max_iterations": 500,
+    "training_loss": 2.859781473232129e-06,
+    "teacher": "clip(-K @ state, -10 N, +10 N)",
+    "teacher_K": [
+      -1.27402952712942,
+      -2.8961947510004338,
+      -25.803027651002296,
+      -4.312963981281323
+    ],
+    "teacher_dt_s": 0.009999999999999787
+  },
+  "independent_test": {
+    "1x_training_range": {
+      "sample_count": 20000,
+      "mae_N": 0.0034334983967404726,
+      "rmse_N": 0.00512167551906238,
+      "max_abs_N": 0.06826803698917328,
+      "mae_percent_of_20N_span": 0.017167491983702363,
+      "rmse_percent_of_20N_span": 0.0256083775953119,
+      "max_abs_percent_of_20N_span": 0.3413401849458664
+    },
+    "2x_training_range": {
+      "sample_count": 20000,
+      "mae_N": 0.0771225276244984,
+      "rmse_N": 0.28670059283253724,
+      "max_abs_N": 2.7686828441318125,
+      "mae_percent_of_20N_span": 0.38561263812249197,
+      "rmse_percent_of_20N_span": 1.4335029641626862,
+      "max_abs_percent_of_20N_span": 13.843414220659062
+    }
+  },
+  "closed_loop": {
+    "available": true,
+    "model_spectral_radius_A_minus_BK": 0.9931464217701281,
+    "linear_model_only": true,
+    "controllers": {
+      "LQR": {
+        "stable_scenarios": 162,
+        "total_scenarios": 162,
+        "max_peak_abs_pitch_deg": 15.157374149846332,
+        "max_peak_abs_x_m": 0.9900233392661846,
+        "max_action_error_vs_lqr_N": 0.0
+      },
+      "TinyML": {
+        "stable_scenarios": 162,
+        "total_scenarios": 162,
+        "max_peak_abs_pitch_deg": 15.157986520648722,
+        "max_peak_abs_x_m": 0.9901286056400238,
+        "max_action_error_vs_lqr_N": 0.014860838749495509
+      }
+    },
+    "bias_included": true
+  },
+  "c_float32_check": {
+    "available": true,
+    "samples": 1000,
+    "mae_N": 5.285581022175245e-07,
+    "rmse_N": 6.87242753417648e-07,
+    "max_abs_N": 2.334174002527334e-06,
+    "mae_percent_of_20N_span": 2.6427905110876225e-06,
+    "rmse_percent_of_20N_span": 3.43621376708824e-06,
+    "max_abs_percent_of_20N_span": 1.167087001263667e-05
+  },
+  "webots_evidence": {
+    "report": "validacion_tinyml_webots_8s.json",
+    "scope": "5 initial states with pulses, 8 seconds, simulated sensors and PC inference",
+    "six_second_note": "Earlier +10 degree scenario retained balance but final speed magnitude 0.0400198 m/s exceeded 0.04 m/s criterion at 6 seconds"
+  },
+  "hil_evidence": {
+    "csv": "demo_hil_3d_v3.csv",
+    "scope": "one 10-second maneuver with model selected on ESP8266; force inference from device; steering on PC",
+    "analysis": "analizar_demo_hil_3d.py"
+  }
+}
